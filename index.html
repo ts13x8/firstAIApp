@@ -3,21 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f7ff" />
+    <meta name="theme-color" content="#fffaf0" />
     <meta
       name="description"
-      content="こんにちは、と表示するシンプルなPWAアプリです。"
+      content="思いついたことを気軽に残せる、シンプルなメモ帳アプリです。"
     />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/styles.css" />
-    <title>はじめてのアプリ</title>
+    <title>メモ帳</title>
   </head>
   <body>
-    <main class="welcome">
-      <div class="welcome__icon" aria-hidden="true">🌱</div>
-      <h1>こんにちは</h1>
-      <p>はじめてのアプリへようこそ</p>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">✎</div>
+          <div>
+            <p class="brand__eyebrow">MY LITTLE NOTES</p>
+            <h1>メモ帳</h1>
+          </div>
+        </div>
+        <button class="button button--primary" id="new-note" type="button">
+          <span aria-hidden="true">＋</span>
+          新しいメモ
+        </button>
+      </header>
+
+      <p class="storage-status" id="storage-status" role="status" hidden></p>
+
+      <section
+        class="editor"
+        id="editor"
+        aria-labelledby="editor-heading"
+        hidden
+      >
+        <div class="editor__top">
+          <h2 id="editor-heading">新しいメモ</h2>
+          <button
+            class="icon-button"
+            id="close-editor"
+            type="button"
+            aria-label="編集を閉じる"
+          >
+            ×
+          </button>
+        </div>
+        <form id="note-form">
+          <label for="note-title">タイトル</label>
+          <input
+            id="note-title"
+            name="title"
+            type="text"
+            maxlength="80"
+            placeholder="タイトルを入力"
+            autocomplete="off"
+          />
+          <label for="note-content">内容</label>
+          <textarea
+            id="note-content"
+            name="content"
+            rows="7"
+            maxlength="5000"
+            placeholder="メモを書いてみましょう..."
+          ></textarea>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="editor__actions">
+            <button class="button button--quiet" id="cancel-edit" type="button">
+              キャンセル
+            </button>
+            <button class="button button--primary" type="submit">
+              保存する
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="notes-section" aria-labelledby="notes-heading">
+        <div class="notes-heading">
+          <div>
+            <p class="section-eyebrow">YOUR SPACE</p>
+            <h2 id="notes-heading">すべてのメモ</h2>
+          </div>
+          <span class="notes-count" id="notes-count">0件</span>
+        </div>
+        <div class="note-list" id="note-list"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-state__illustration" aria-hidden="true">📝</div>
+          <h3>まだメモがありません</h3>
+          <p>気づいたことや、忘れたくないことを残してみましょう。</p>
+          <button class="button button--primary" id="first-note" type="button">
+            最初のメモを書く
+          </button>
+        </div>
+      </section>
     </main>
     <script src="/app.js" defer></script>
   </body>

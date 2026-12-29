@@ -1,13 +1,13 @@
 {
   "id": "/",
-  "name": "はじめてのアプリ",
-  "short_name": "はじめてのアプリ",
-  "description": "こんにちは、と表示するシンプルなPWAアプリです。",
+  "name": "メモ帳",
+  "short_name": "メモ帳",
+  "description": "思いついたことを気軽に残せる、シンプルなメモ帳アプリです。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f5f7ff",
-  "theme_color": "#f5f7ff",
+  "background_color": "#fffaf0",
+  "theme_color": "#fffaf0",
   "icons": [
     {
       "src": "/icon.svg",
