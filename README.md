@@ -1,0 +1,2 @@
+# firstAIApp
+はじめてのAIアプリ
