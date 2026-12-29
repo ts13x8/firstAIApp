@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "はじめてのアプリ",
+  "short_name": "はじめてのアプリ",
+  "description": "こんにちは、と表示するシンプルなPWAアプリです。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7ff",
+  "theme_color": "#f5f7ff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
